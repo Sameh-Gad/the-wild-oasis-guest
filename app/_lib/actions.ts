@@ -12,6 +12,7 @@ import { revalidatePath } from "next/cache";
 
 import { auth, signIn, signOut } from "@/app/_lib/auth";
 import {
+  BookingOverlapError,
   createBooking,
   deleteBooking,
   getBookedDatesByCabinId,
@@ -65,7 +66,10 @@ export async function createReservationAction(
   const numGuestsValue = formData.get("numGuests");
   const observationsValue = formData.get("observations");
 
-  if (typeof numGuestsValue !== "string" || typeof observationsValue !== "string") {
+  if (
+    typeof numGuestsValue !== "string" ||
+    typeof observationsValue !== "string"
+  ) {
     return { error: "Please provide valid reservation details." };
   }
 
@@ -119,10 +123,15 @@ export async function createReservationAction(
     numNights < settings.minBookingLength ||
     numNights > settings.maxBookingLength
   ) {
-    return { error: "The selected stay does not meet the booking length limits." };
+    return {
+      error: "The selected stay does not meet the booking length limits.",
+    };
   }
 
-  if (numGuests > cabin.maxCapacity || numGuests > settings.maxGuestsPerBooking) {
+  if (
+    numGuests > cabin.maxCapacity ||
+    numGuests > settings.maxGuestsPerBooking
+  ) {
     return { error: "The selected cabin cannot accommodate that many guests." };
   }
 
@@ -131,22 +140,34 @@ export async function createReservationAction(
   }
 
   if (isAlreadyBooked({ from: start, to: end }, bookedDates)) {
-    return { error: "Those dates are no longer available. Please choose other dates." };
+    return {
+      error: "Those dates are no longer available. Please choose other dates.",
+    };
   }
 
   const cabinPrice = numNights * (cabin.regularPrice - cabin.discount);
 
-  await createBooking({
-    startDate,
-    endDate,
-    numNights,
-    numGuests,
-    cabinPrice,
-    totalPrice: cabinPrice,
-    guestId,
-    cabinId,
-    observations,
-  });
+  try {
+    await createBooking({
+      startDate,
+      endDate,
+      numNights,
+      numGuests,
+      cabinPrice,
+      totalPrice: cabinPrice,
+      guestId,
+      cabinId,
+      observations,
+    });
+  } catch (error) {
+    if (error instanceof BookingOverlapError) {
+      return {
+        error:
+          "Those dates are no longer available. Please choose other dates.",
+      };
+    }
+    throw error;
+  }
 
   revalidatePath("/account/reservations");
   revalidatePath(`/cabins/${cabinId}`);

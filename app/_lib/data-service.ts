@@ -149,6 +149,16 @@ export async function getSettings(): Promise<Settings> {
   return data;
 }
 
+// Statuses that block a cabin. Must match the database exclusion constraint.
+const ACTIVE_BOOKING_STATUSES = ["unconfirmed", "confirmed", "checked-in"];
+
+export class BookingOverlapError extends Error {
+  constructor() {
+    super("Those dates are no longer available.");
+    this.name = "BookingOverlapError";
+  }
+}
+
 export async function getBookedDatesByCabinId(
   cabinId: number,
 ): Promise<Date[]> {
@@ -157,7 +167,8 @@ export async function getBookedDatesByCabinId(
     .from("bookings")
     .select("startDate, endDate")
     .eq("cabinId", cabinId)
-    .or(`startDate.gte.${today},status.eq.checked-in`)
+    .in("status", ACTIVE_BOOKING_STATUSES)
+    .gte("endDate", today)
     .overrideTypes<
       Array<{ startDate: string; endDate: string }>,
       { merge: false }
@@ -303,6 +314,10 @@ export async function createBooking(newBooking: NewBooking): Promise<void> {
   ]);
 
   if (error) {
+    // 23P01 = exclusion_violation: another active booking overlaps these dates.
+    if (error.code === "23P01") {
+      throw new BookingOverlapError();
+    }
     throw new Error(`Booking could not be created: ${error.message}`);
   }
 }
