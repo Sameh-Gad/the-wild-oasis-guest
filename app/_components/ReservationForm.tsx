@@ -59,8 +59,8 @@ export function ReservationForm({
     !isAlreadyBooked(range, bookedDates);
 
   return (
-    <form action={formAction} className="flex h-full flex-col gap-6">
-      <div className="flex items-center gap-3 border-b border-slate-800 pb-4 text-sm text-slate-300">
+    <form action={formAction} className="flex h-full flex-col gap-5">
+      <div className="flex items-center gap-3 border-b border-[var(--color-sand)] pb-4 text-sm text-[var(--color-ink)]/75">
         {user.image && (
           <Image
             src={user.image}
@@ -83,7 +83,7 @@ export function ReservationForm({
           id="numGuests"
           required
           defaultValue=""
-          className="rounded-sm border border-slate-700 bg-slate-900 px-3 py-2 text-slate-100"
+          className="min-h-12 rounded-xl border border-[var(--color-sand)] bg-white px-4 py-3 text-[var(--color-ink)]"
         >
           <option value="" disabled>
             Select number of guests...
@@ -108,14 +108,14 @@ export function ReservationForm({
           rows={4}
           maxLength={1000}
           placeholder="Any pets, allergies, special requirements, etc.?"
-          className="resize-y rounded-sm border border-slate-700 bg-slate-900 px-3 py-2 text-slate-100 placeholder:text-slate-500"
+          className="resize-y rounded-xl border border-[var(--color-sand)] bg-white px-4 py-3 text-[var(--color-ink)] placeholder:text-[var(--color-stone)]"
         />
       </div>
 
-      <div className="mt-auto flex flex-wrap items-center justify-between gap-4 border-t border-slate-800 pt-5">
+      <div className="mt-auto flex flex-wrap items-center justify-between gap-4 border-t border-[var(--color-sand)] pt-5">
         {hasValidRange && range?.from && range.to ? (
           <>
-            <p className="text-sm text-slate-300">
+            <p className="text-sm text-[var(--color-ink)]/70">
               {format(range.from, "MMM d, yyyy")} -{" "}
               {format(range.to, "MMM d, yyyy")} - {formatCount(numNights, "night")}
             </p>
@@ -124,12 +124,12 @@ export function ReservationForm({
             </SubmitButton>
           </>
         ) : (
-          <p className="text-sm text-slate-400">Start by selecting dates</p>
+          <p className="text-sm text-[var(--color-stone)]">Start by selecting dates</p>
         )}
       </div>
 
       {state.error && (
-        <p role="alert" className="text-sm text-red-400">
+        <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
           {state.error}
         </p>
       )}

@@ -28,14 +28,16 @@ export default function Filter() {
   return (
     <div
       aria-label="Filter cabins by capacity"
-      className="flex flex-wrap border border-slate-800"
+      className="flex w-full flex-wrap gap-1 rounded-full border border-[var(--color-sand)] bg-white p-1 sm:w-auto"
       role="group"
     >
       {filterOptions.map((option) => (
         <button
           aria-pressed={activeFilter === option.value}
-          className={`px-5 py-2 transition-colors hover:bg-slate-800 hover:text-amber-400 ${
-            activeFilter === option.value ? "bg-slate-800 text-amber-400" : ""
+          className={`min-h-10 flex-1 rounded-full px-4 py-2 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-terracotta)] sm:flex-none sm:text-sm ${
+            activeFilter === option.value
+              ? "bg-[var(--color-forest)] text-white"
+              : "text-[var(--color-ink)]/75 hover:bg-[var(--color-ivory)] hover:text-[var(--color-forest)]"
           }`}
           key={option.value}
           onClick={() => handleFilter(option.value)}

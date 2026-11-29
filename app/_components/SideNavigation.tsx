@@ -5,9 +5,9 @@ import { usePathname } from "next/navigation";
 import { signOutAction } from "@/app/_lib/actions";
 
 const navLinks = [
-  { href: "/account", label: "Home" },
-  { href: "/account/reservations", label: "Reservations" },
-  { href: "/account/profile", label: "Guest profile" },
+  { href: "/account", label: "Guest welcome" },
+  { href: "/account/reservations", label: "My reservations" },
+  { href: "/account/profile", label: "My profile" },
 ];
 
 export default function SideNavigation() {
@@ -16,21 +16,24 @@ export default function SideNavigation() {
   return (
     <nav
       aria-label="Account navigation"
-      className="border-b border-slate-900 pb-6 lg:border-b-0 lg:border-r lg:pb-0 lg:pr-6"
+      className="self-start border-b border-[var(--color-sand)] pb-5 lg:sticky lg:top-8 lg:border-b-0 lg:border-r lg:pb-0 lg:pr-7"
     >
-      <ul className="flex flex-col gap-2 text-lg">
+      <p className="mb-4 px-3 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--color-olive)]">
+        Guest area
+      </p>
+      <ul className="flex flex-col gap-1 text-sm">
         {navLinks.map((link) => {
-          const isActive = pathname === link.href;
+          const isActive = pathname === link.href || (link.href !== "/account" && pathname.startsWith(`${link.href}/`));
 
           return (
             <li key={link.href}>
               <Link
                 href={link.href}
                 aria-current={isActive ? "page" : undefined}
-                className={`flex items-center rounded-md px-5 py-3 transition-colors ${
+                className={`flex min-h-12 items-center rounded-xl px-4 py-3 font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-terracotta)] ${
                   isActive
-                    ? "bg-slate-900 text-amber-400"
-                    : "text-slate-300 hover:bg-slate-900 hover:text-amber-400"
+                    ? "bg-[var(--color-forest)] text-white"
+                    : "text-[var(--color-ink)]/75 hover:bg-white hover:text-[var(--color-forest)]"
                 }`}
               >
                 {link.label}
@@ -38,11 +41,11 @@ export default function SideNavigation() {
             </li>
           );
         })}
-        <li>
+        <li className="mt-2 border-t border-[var(--color-sand)] pt-2">
           <form action={signOutAction}>
             <button
               type="submit"
-              className="flex w-full items-center rounded-md px-5 py-3 text-left text-slate-300 transition-colors hover:bg-slate-900 hover:text-amber-400"
+              className="flex min-h-12 w-full items-center rounded-xl px-4 py-3 text-left text-sm font-medium text-[var(--color-ink)]/75 transition-colors hover:bg-white hover:text-[var(--color-forest)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-terracotta)]"
             >
               Sign out
             </button>

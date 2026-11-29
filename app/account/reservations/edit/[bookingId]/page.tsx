@@ -18,7 +18,8 @@ export const metadata: Metadata = {
 export default function Page({ params }: Props) {
   return (
     <div className="max-w-2xl">
-      <h1 className="mb-7 text-2xl font-semibold text-amber-400">
+      <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--color-olive)]">Your stay</p>
+      <h1 className="mb-7 font-editorial text-4xl text-[var(--color-forest)] sm:text-5xl">
         Edit reservation
       </h1>
 

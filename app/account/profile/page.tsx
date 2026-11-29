@@ -11,15 +11,21 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <Suspense
-      fallback={
-        <p className="text-slate-300" role="status">
-          Loading profile...
-        </p>
-      }
-    >
-      <Profile />
-    </Suspense>
+    <div>
+      <header className="mb-8">
+        <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--color-olive)]">Your details</p>
+        <h1 className="font-editorial text-4xl text-[var(--color-forest)] sm:text-5xl">My profile</h1>
+      </header>
+      <Suspense
+        fallback={
+          <p className="rounded-xl border border-[var(--color-sand)] bg-white p-5 text-sm text-[var(--color-stone)]" role="status">
+            Loading profile...
+          </p>
+        }
+      >
+        <Profile />
+      </Suspense>
+    </div>
   );
 }
 

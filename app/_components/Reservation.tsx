@@ -25,15 +25,15 @@ export async function Reservation({ cabin }: Props) {
 
   return (
     <ReservationProvider key={cabin.id}>
-      <div className="grid min-h-[400px] border border-slate-800 lg:grid-cols-2">
-        <div className="border-b border-slate-800 p-6 lg:border-b-0 lg:border-r">
+      <div className="overflow-hidden rounded-[1.5rem] border border-[var(--color-sand)] bg-white shadow-[0_24px_70px_-52px_rgba(36,59,50,0.55)]">
+        <div className="p-4 sm:p-5">
           <DateSelector
             bookedDates={bookedDates}
             cabin={cabin}
             settings={settings}
           />
         </div>
-        <div className="p-6">
+        <div className="border-t border-[var(--color-sand)] bg-[var(--color-ivory)] p-4 sm:p-5">
           {session?.user ? (
             <ReservationForm
               bookedDates={bookedDates}
@@ -52,16 +52,16 @@ export async function Reservation({ cabin }: Props) {
 
 function LoginMessage() {
   return (
-    <div className="flex h-full items-center justify-center text-center text-lg text-slate-300">
+    <div className="flex min-h-32 items-center justify-center text-center text-sm leading-6 text-[var(--color-ink)]/75">
       <p>
-        Welcome! Please{" "}
+        Sign in to continue with your reservation. Please{" "}
         <Link
           href="/login"
-          className="font-semibold text-amber-400 transition-colors hover:text-amber-300"
+          className="font-semibold text-[var(--color-forest)] underline decoration-[var(--color-terracotta)] decoration-2 underline-offset-4 hover:text-[var(--color-olive)]"
         >
-          login
-        </Link>{" "}
-        to reserve this cabin.
+          log in
+        </Link>
+        .
       </p>
     </div>
   );

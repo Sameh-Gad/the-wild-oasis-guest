@@ -17,9 +17,13 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <div>
-      <h1 className="mb-7 text-2xl font-semibold text-amber-400">
-        My reservations
-      </h1>
+      <header className="mb-8">
+        <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--color-olive)]">Your time away</p>
+        <h1 className="font-editorial text-4xl text-[var(--color-forest)] sm:text-5xl">My reservations</h1>
+        <p className="mt-3 max-w-xl text-sm leading-6 text-[var(--color-ink)]/70">
+          Your stay details and available reservation actions, all in one place.
+        </p>
+      </header>
       <Suspense fallback={<Spinner />}>
         <ReservationsList />
       </Suspense>
@@ -39,15 +43,18 @@ async function ReservationsList() {
 
   if (bookings.length === 0) {
     return (
-      <div className="rounded-md border border-slate-800 p-8 text-center">
-        <p className="mb-4 text-lg text-slate-300">
-          You don&apos;t have any reservations yet.
+      <div className="rounded-[1.5rem] border border-dashed border-[var(--color-sand)] bg-white px-6 py-14 text-center sm:px-10">
+        <p className="font-editorial text-3xl text-[var(--color-forest)]">
+          Your next pause is still ahead.
+        </p>
+        <p className="mx-auto mb-6 mt-3 max-w-md text-sm leading-6 text-[var(--color-stone)]">
+          You don&apos;t have any reservations yet. Browse the cabins whenever you&apos;re ready.
         </p>
         <Link
           href="/cabins"
-          className="font-semibold text-amber-400 transition-colors hover:text-amber-300"
+          className="inline-flex min-h-11 items-center rounded-full bg-[var(--color-forest)] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[var(--color-olive)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-terracotta)]"
         >
-          Explore our cabins
+          Explore cabins
         </Link>
       </div>
     );
@@ -66,49 +73,54 @@ async function ReservationsList() {
         return (
           <li
             key={booking.id}
-            className="flex flex-col gap-5 rounded-md border border-slate-800 p-5 sm:flex-row sm:items-center"
+            className="overflow-hidden rounded-[1.5rem] border border-[var(--color-sand)] bg-white shadow-[0_20px_60px_-50px_rgba(36,59,50,0.5)]"
           >
-            {cabin?.image ? (
-              <Image
-                src={cabin.image}
-                alt={cabin.name}
-                width={180}
-                height={120}
-                className="h-28 w-full rounded-sm object-cover sm:w-44"
-              />
-            ) : (
-              <div className="h-28 w-full rounded-sm bg-slate-900 sm:w-44" />
-            )}
-
-            <div className="flex-1 space-y-2">
-              <h2 className="text-xl font-semibold">
-                {cabin?.name ?? "Cabin reservation"}
-              </h2>
-              <p className="text-slate-300">
-                {format(startDate, "MMM d, yyyy")} to{" "}
-                {format(endDate, "MMM d, yyyy")}
-              </p>
-              <p className="text-sm text-slate-400">
-                {formatCount(booking.numNights, "night")} -{" "}
-                {formatCount(booking.numGuests, "guest")}
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center justify-between gap-4 sm:flex-col sm:items-end">
-              <p className="text-lg font-semibold">
-                {formatPrice(booking.totalPrice)}
-              </p>
-              {isFutureBooking && (
-                <div className="flex items-center gap-3">
-                  <Link
-                    href={`/account/reservations/edit/${booking.id}`}
-                    className="rounded-sm border border-slate-700 px-4 py-2 text-sm font-semibold text-slate-200 transition-colors hover:border-amber-400 hover:text-amber-400"
-                  >
-                    Edit
-                  </Link>
-                  <DeleteReservation bookingId={booking.id} />
-                </div>
+            <div className="grid gap-5 p-4 sm:grid-cols-[11rem_minmax(0,1fr)] sm:items-center sm:p-5 lg:grid-cols-[12rem_minmax(0,1fr)_auto]">
+              {cabin?.image ? (
+                <Image
+                  src={cabin.image}
+                  alt={cabin.name}
+                  width={384}
+                  height={256}
+                  sizes="(min-width: 64rem) 12rem, (min-width: 40rem) 11rem, calc(100vw - 3rem)"
+                  className="aspect-[3/2] w-full rounded-xl object-cover"
+                />
+              ) : (
+                <div aria-hidden="true" className="aspect-[3/2] w-full rounded-xl bg-[var(--color-ivory)]" />
               )}
+
+              <div className="min-w-0 space-y-2">
+                <p className="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-[var(--color-olive)]">
+                  Reservation {booking.id}
+                </p>
+                <h2 className="font-editorial text-2xl leading-tight text-[var(--color-forest)] sm:text-3xl">
+                  {cabin?.name ?? "Cabin reservation"}
+                </h2>
+                <p className="text-sm font-medium text-[var(--color-ink)]/80">
+                  {format(startDate, "MMM d, yyyy")} – {format(endDate, "MMM d, yyyy")}
+                </p>
+                <p className="text-sm text-[var(--color-stone)]">
+                  {formatCount(booking.numNights, "night")} · {formatCount(booking.numGuests, "guest")}
+                </p>
+              </div>
+
+              <div className="flex items-end justify-between gap-4 border-t border-[var(--color-sand)] pt-4 sm:col-span-2 lg:col-span-1 lg:flex-col lg:items-end lg:border-t-0 lg:pt-0">
+                <div>
+                  <p className="text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-[var(--color-stone)]">Reservation total</p>
+                  <p className="mt-1 text-lg font-semibold text-[var(--color-forest)]">{formatPrice(booking.totalPrice)}</p>
+                </div>
+                {isFutureBooking && (
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Link
+                      href={`/account/reservations/edit/${booking.id}`}
+                      className="inline-flex min-h-10 items-center rounded-full border border-[var(--color-sand)] px-4 py-2 text-xs font-semibold text-[var(--color-forest)] transition-colors hover:border-[var(--color-forest)] hover:bg-[var(--color-forest)] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-terracotta)]"
+                    >
+                      Edit
+                    </Link>
+                    <DeleteReservation bookingId={booking.id} />
+                  </div>
+                )}
+              </div>
             </div>
           </li>
         );

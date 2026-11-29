@@ -34,17 +34,17 @@ export function DateSelector({ settings, bookedDates, cabin }: Props) {
   }
 
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col gap-4">
       <div>
-        <h3 className="text-lg font-semibold text-slate-100">
+        <h3 className="font-editorial text-2xl text-[var(--color-forest)]">
           Choose your dates
         </h3>
-        <p className="mt-1 text-sm text-slate-400">
+        <p className="mt-1 text-sm leading-6 text-[var(--color-ink)]/65">
           Select your check-in and check-out dates.
         </p>
       </div>
 
-      <div className="overflow-x-auto">
+      <div className="overflow-x-auto rounded-xl bg-white py-2">
         <DayPicker
           mode="range"
           selected={displayRange}
@@ -64,37 +64,39 @@ export function DateSelector({ settings, bookedDates, cabin }: Props) {
         />
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-slate-700 bg-slate-900 px-4 py-3 text-slate-100">
-        <div>
-          <p className="font-semibold">
-            <span className="text-amber-300">
-              {formatPrice(pricePerNight)}
-            </span>{" "}
-            per night
-            {cabin.discount > 0 && (
-              <span className="ml-2 text-sm font-normal text-slate-400 line-through">
-                {formatPrice(cabin.regularPrice)}
-              </span>
-            )}
-          </p>
-          {numNights !== undefined && numNights > 0 && (
-            <p className="mt-1 text-sm text-slate-300">
-              {formatCount(numNights, "night")} · Total:{" "}
-              <span className="font-semibold text-slate-100">
-                {formatPrice(numNights * pricePerNight)}
-              </span>
+      <div className="rounded-xl bg-[var(--color-ivory)] p-4 text-[var(--color-ink)]">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <p className="text-sm font-semibold">
+              <span className="text-[var(--color-forest)]">
+                {formatPrice(pricePerNight)}
+              </span>{" "}
+              per night
+              {cabin.discount > 0 && (
+                <span className="ml-2 text-xs font-normal text-[var(--color-stone)] line-through">
+                  {formatPrice(cabin.regularPrice)}
+                </span>
+              )}
             </p>
+            {numNights !== undefined && numNights > 0 && (
+              <p className="mt-2 text-sm text-[var(--color-ink)]/70">
+                {formatCount(numNights, "night")} · Total{" "}
+                <span className="font-semibold text-[var(--color-forest)]">
+                  {formatPrice(numNights * pricePerNight)}
+                </span>
+              </p>
+            )}
+          </div>
+          {range?.from && (
+            <button
+              type="button"
+              onClick={resetRange}
+              className="min-h-10 rounded-full border border-[var(--color-sand)] bg-white px-4 text-xs font-semibold text-[var(--color-forest)] transition-colors hover:border-[var(--color-olive)] hover:bg-[var(--color-forest)] hover:text-white"
+            >
+              Clear dates
+            </button>
           )}
         </div>
-        {range?.from && (
-          <button
-            type="button"
-            onClick={resetRange}
-            className="rounded-md border border-slate-600 px-3 py-1.5 text-sm font-semibold text-slate-200 transition-colors hover:border-slate-500 hover:bg-slate-800"
-          >
-            Clear
-          </button>
-        )}
       </div>
     </div>
   );
