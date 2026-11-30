@@ -7,15 +7,13 @@ type CabinPhotoProps = {
   className?: string;
 };
 
-const unsuitableDemoPhoto = /\/cabin-00[1245]\.jpg(?:[?#]|$)/i;
-
 export default function CabinPhoto({
   src,
   name,
   sizes,
   className = "",
 }: CabinPhotoProps) {
-  if (unsuitableDemoPhoto.test(src)) {
+  if (!src.trim()) {
     return (
       <div
         role="img"

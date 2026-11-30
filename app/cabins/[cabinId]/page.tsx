@@ -83,6 +83,9 @@ async function CabinPage({ params }: Props) {
               className="object-cover"
             />
           </figure>
+          <p className="mt-3 text-xs leading-5 text-[var(--color-stone)]">
+            Images are illustrative and may not represent the actual cabins.
+          </p>
 
           <section aria-labelledby="cabin-description" className="py-9 sm:py-12">
             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--color-olive)]">

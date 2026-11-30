@@ -21,6 +21,9 @@ export default function Page({ searchParams }: PageProps<"/cabins">) {
           Take a slower breath and find the cabin that feels right for your
           stay. Browse by the space you need, then explore each cabin in detail.
         </p>
+        <p className="mt-4 text-xs leading-5 text-[var(--color-stone)]">
+          Images are illustrative and may not represent the actual cabins.
+        </p>
       </header>
 
       <section aria-label="Cabin collection">
