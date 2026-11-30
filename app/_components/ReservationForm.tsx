@@ -83,7 +83,7 @@ export function ReservationForm({
           id="numGuests"
           required
           defaultValue=""
-          className="min-h-12 rounded-xl border border-[var(--color-sand)] bg-white px-4 py-3 text-[var(--color-ink)]"
+          className="min-h-12 rounded-[6px] border border-[var(--color-sand)] bg-white px-4 py-3 text-[var(--color-ink)]"
         >
           <option value="" disabled>
             Select number of guests...
@@ -108,7 +108,7 @@ export function ReservationForm({
           rows={4}
           maxLength={1000}
           placeholder="Any pets, allergies, special requirements, etc.?"
-          className="resize-y rounded-xl border border-[var(--color-sand)] bg-white px-4 py-3 text-[var(--color-ink)] placeholder:text-[var(--color-stone)]"
+          className="resize-y rounded-[6px] border border-[var(--color-sand)] bg-white px-4 py-3 text-[var(--color-ink)] placeholder:text-[var(--color-stone)]"
         />
       </div>
 
@@ -129,7 +129,7 @@ export function ReservationForm({
       </div>
 
       {state.error && (
-        <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
+        <p role="alert" className="rounded-[6px] border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
           {state.error}
         </p>
       )}

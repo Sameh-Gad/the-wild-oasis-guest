@@ -12,8 +12,8 @@ export default function LoginPage() {
     <main className="mx-auto grid w-full max-w-screen-2xl flex-1 md:grid-cols-2">
       <figure className="relative h-44 overflow-hidden bg-[var(--color-forest)] sm:h-56 md:h-auto md:min-h-[calc(100vh-13rem)]">
         <Image
-          src="/about-2.jpg"
-          alt="A warmly lit cabin beside a lake at dusk"
+          src="/bg.png"
+          alt="A warmly lit cabin beside a forested mountain lake"
           fill
           priority
           sizes="(min-width: 48rem) 50vw, 100vw"
@@ -37,7 +37,7 @@ export default function LoginPage() {
             Your quiet escape awaits.
           </p>
           <form action={signInAction} className="mt-9">
-            <Button type="submit" className="min-h-14 w-full rounded-full px-6 py-4 text-base">
+            <Button type="submit" className="min-h-14 w-full px-6 py-4 text-base">
               Continue with Google
             </Button>
           </form>

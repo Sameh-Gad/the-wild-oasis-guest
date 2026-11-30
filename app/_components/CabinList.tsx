@@ -47,7 +47,7 @@ export default async function CabinList({ searchParams }: CabinListProps) {
       ))}
     </div>
   ) : (
-    <div className="rounded-2xl border border-dashed border-[var(--color-sand)] bg-white/70 px-6 py-14 text-center">
+    <div className="rounded-[10px] border border-dashed border-[var(--color-sand)] bg-white/70 px-6 py-14 text-center">
       <p className="font-editorial text-3xl text-[var(--color-forest)]">
         No cabins in this group
       </p>

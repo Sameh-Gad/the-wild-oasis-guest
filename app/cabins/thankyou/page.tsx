@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 export default function ThankYouPage() {
   return (
     <main className="mx-auto flex w-full max-w-7xl flex-1 items-center justify-center px-5 py-16 sm:px-8">
-      <section className="w-full max-w-2xl rounded-[1.5rem] border border-[var(--color-sand)] bg-white px-6 py-12 text-center shadow-[0_24px_70px_-55px_rgba(36,59,50,0.5)] sm:px-12 sm:py-16">
+      <section className="w-full max-w-2xl rounded-[10px] border border-[var(--color-sand)] bg-white px-6 py-12 text-center shadow-[0_24px_70px_-55px_rgba(36,59,50,0.5)] sm:px-12 sm:py-16">
         <p className="mb-4 text-xs font-semibold uppercase tracking-[0.22em] text-[var(--color-olive)]">
           The Wild Oasis
         </p>
@@ -20,7 +20,7 @@ export default function ThankYouPage() {
         </p>
         <Link
           href="/account/reservations"
-          className="inline-flex min-h-11 items-center rounded-full bg-[var(--color-forest)] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[var(--color-olive)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-terracotta)]"
+          className="inline-flex min-h-11 items-center rounded-[4px] bg-[var(--color-forest)] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[var(--color-olive)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-terracotta)]"
         >
           Manage your reservations <span aria-hidden="true" className="ml-2">→</span>
         </Link>

@@ -1,5 +1,4 @@
-import aboutOne from "@/public/about-1.jpg";
-import aboutTwo from "@/public/about-2.jpg";
+import aboutTwo from "@/public/bg.png";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Button from "@/app/_components/Button";
@@ -27,7 +26,7 @@ export default async function Page() {
             pace, and making space for what matters.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-5">
-            <Button href="/cabins" size="lg" className="rounded-full px-7 py-4 text-base">
+            <Button href="/cabins" size="lg" className="px-7 py-4 text-base">
               Explore cabins
             </Button>
             <p className="text-sm text-[var(--color-stone)]">
@@ -36,10 +35,11 @@ export default async function Page() {
             </p>
           </div>
         </div>
-        <figure className="relative aspect-[4/3] overflow-hidden rounded-[1.5rem] bg-[var(--color-sand)] shadow-[0_32px_80px_-55px_rgba(36,59,50,0.65)] lg:aspect-[5/4]">
+        <figure className="relative aspect-[4/3] overflow-hidden rounded-[6px] bg-[var(--color-sand)] lg:aspect-[5/4]">
           <Image
             src={aboutTwo}
-            alt="A warmly lit cabin beside a lake at dusk"
+            alt="A warmly lit cabin beside a forested mountain lake"
+            fill
             placeholder="blur"
             priority
             sizes="(min-width: 80rem) 42rem, (min-width: 64rem) 52vw, calc(100vw - 2.5rem)"
@@ -49,15 +49,9 @@ export default async function Page() {
       </section>
 
       <section className="mt-20 grid items-center gap-8 border-t border-[var(--color-sand)] pt-12 sm:mt-28 sm:pt-16 lg:grid-cols-[1fr_0.9fr] lg:gap-20">
-        <figure className="relative order-2 aspect-[4/3] overflow-hidden rounded-[1.5rem] bg-[var(--color-sand)] lg:order-1 lg:aspect-[5/4]">
-          <Image
-            src={aboutOne}
-            alt="A group of people outside a cabin in winter"
-            placeholder="blur"
-            sizes="(min-width: 80rem) 36rem, (min-width: 64rem) 42vw, calc(100vw - 2.5rem)"
-            className="object-cover"
-          />
-        </figure>
+        <div aria-hidden="true" className="order-2 flex aspect-[4/3] items-end rounded-[6px] bg-[radial-gradient(ellipse_at_25%_25%,rgba(154,155,120,0.45),transparent_40%),linear-gradient(145deg,#e8e1d3,#f6f3ec_58%,#d8d8c8)] p-7 lg:order-1 lg:aspect-[5/4] sm:p-10">
+          <span className="font-editorial text-4xl leading-tight text-[var(--color-forest)] sm:text-5xl">A little more room to breathe.</span>
+        </div>
         <div className="order-1 max-w-xl lg:order-2">
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--color-olive)]">01 / The story</p>
           <h2 className="font-editorial text-4xl leading-tight text-[var(--color-forest)] sm:text-5xl">
@@ -96,7 +90,7 @@ export default async function Page() {
         </div>
       </section>
 
-      <section className="relative overflow-hidden rounded-[1.5rem] bg-[var(--color-forest)] px-7 py-10 text-white sm:px-12 sm:py-14">
+      <section className="relative overflow-hidden rounded-[10px] bg-[var(--color-forest)] px-7 py-10 text-white sm:px-12 sm:py-14">
         <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-white/70">04 / Connection with nature</p>
         <div className="grid gap-6 sm:grid-cols-[1fr_auto] sm:items-end">
           <div className="max-w-2xl">
@@ -109,7 +103,7 @@ export default async function Page() {
               present.
             </p>
           </div>
-          <Button href="/cabins" size="lg" className="w-fit rounded-full bg-white text-[var(--color-forest)] hover:bg-[var(--color-ivory)]">
+          <Button href="/cabins" size="lg" className="w-fit bg-white text-[var(--color-forest)] hover:bg-[var(--color-ivory)]">
             Explore cabins
           </Button>
         </div>

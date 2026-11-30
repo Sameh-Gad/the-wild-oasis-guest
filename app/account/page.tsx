@@ -23,7 +23,7 @@ async function Welcome() {
 
 function WelcomeHeading({ name }: { name: string }) {
   return (
-    <section className="overflow-hidden rounded-[1.5rem] border border-[var(--color-sand)] bg-white p-6 shadow-[0_24px_70px_-55px_rgba(36,59,50,0.5)] sm:p-10 lg:p-12">
+    <section className="overflow-hidden rounded-[10px] border border-[var(--color-sand)] bg-white p-6 shadow-[0_12px_32px_-28px_rgba(36,59,50,0.35)] sm:p-10 lg:p-12">
       <p className="mb-4 text-xs font-semibold uppercase tracking-[0.22em] text-[var(--color-olive)]">
         Your guest space
       </p>
@@ -34,7 +34,7 @@ function WelcomeHeading({ name }: { name: string }) {
         A place to keep your profile close, revisit your reservations, and find
         a little time away when you need it.
       </p>
-      <Button href="/cabins" size="lg" className="mt-8 rounded-full px-7 py-4 text-base">
+      <Button href="/cabins" size="lg" className="mt-8 px-7 py-4 text-base">
         Explore cabins
       </Button>
     </section>

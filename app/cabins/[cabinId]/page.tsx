@@ -3,7 +3,7 @@ import Spinner from "@/app/_components/Spinner";
 import TextExpander from "@/app/_components/TextExpander";
 import { formatCount, formatPrice } from "@/app/_lib/format";
 import type { Metadata } from "next";
-import Image from "next/image";
+import CabinPhoto from "@/app/_components/CabinPhoto";
 import Link from "next/link";
 import { Suspense } from "react";
 import { getCabin, getCabins } from "../../_lib/data-service";
@@ -75,12 +75,10 @@ async function CabinPage({ params }: Props) {
 
       <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_25rem] lg:gap-12">
         <div className="min-w-0">
-          <figure className="relative aspect-[4/3] overflow-hidden rounded-[1.5rem] bg-[var(--color-sand)] shadow-[0_28px_80px_-55px_rgba(36,59,50,0.6)] sm:aspect-[16/10]">
-            <Image
+          <figure className="relative aspect-[4/3] overflow-hidden rounded-[6px] bg-[var(--color-sand)] sm:aspect-[16/10]">
+            <CabinPhoto
               src={image}
-              alt={`Cabin ${name}`}
-              fill
-              priority
+              name={name}
               sizes="(min-width: 80rem) 48rem, (min-width: 64rem) 56vw, calc(100vw - 2.5rem)"
               className="object-cover"
             />
@@ -99,11 +97,11 @@ async function CabinPage({ params }: Props) {
           </section>
 
           <section aria-label="Cabin information" className="grid gap-4 border-t border-[var(--color-sand)] py-7 sm:grid-cols-2">
-            <div className="rounded-2xl bg-white p-5">
+            <div className="rounded-[8px] bg-white p-5">
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--color-stone)]">Capacity</p>
               <p className="mt-2 font-editorial text-2xl text-[var(--color-forest)]">Up to {formatCount(maxCapacity, "guest")}</p>
             </div>
-            <div className="rounded-2xl bg-white p-5">
+            <div className="rounded-[8px] bg-white p-5">
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--color-stone)]">Nightly rate</p>
               <p className="mt-2 font-editorial text-2xl text-[var(--color-forest)]">{formatPrice(nightlyPrice)}</p>
             </div>

@@ -4,7 +4,7 @@ import { formatCount, formatPrice, todayIso } from "@/app/_lib/format";
 import { DeleteReservation } from "@/app/_components/DeleteReservation";
 import Spinner from "@/app/_components/Spinner";
 import { format, parseISO } from "date-fns";
-import Image from "next/image";
+import CabinPhoto from "@/app/_components/CabinPhoto";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
@@ -43,7 +43,7 @@ async function ReservationsList() {
 
   if (bookings.length === 0) {
     return (
-      <div className="rounded-[1.5rem] border border-dashed border-[var(--color-sand)] bg-white px-6 py-14 text-center sm:px-10">
+      <div className="rounded-[10px] border border-dashed border-[var(--color-sand)] bg-white px-6 py-14 text-center sm:px-10">
         <p className="font-editorial text-3xl text-[var(--color-forest)]">
           Your next pause is still ahead.
         </p>
@@ -52,7 +52,7 @@ async function ReservationsList() {
         </p>
         <Link
           href="/cabins"
-          className="inline-flex min-h-11 items-center rounded-full bg-[var(--color-forest)] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[var(--color-olive)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-terracotta)]"
+          className="inline-flex min-h-11 items-center rounded-[4px] bg-[var(--color-forest)] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[var(--color-olive)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-terracotta)]"
         >
           Explore cabins
         </Link>
@@ -73,20 +73,20 @@ async function ReservationsList() {
         return (
           <li
             key={booking.id}
-            className="overflow-hidden rounded-[1.5rem] border border-[var(--color-sand)] bg-white shadow-[0_20px_60px_-50px_rgba(36,59,50,0.5)]"
+            className="overflow-hidden rounded-[10px] border border-[var(--color-sand)] bg-white shadow-[0_12px_32px_-28px_rgba(36,59,50,0.35)]"
           >
             <div className="grid gap-5 p-4 sm:grid-cols-[11rem_minmax(0,1fr)] sm:items-center sm:p-5 lg:grid-cols-[12rem_minmax(0,1fr)_auto]">
               {cabin?.image ? (
-                <Image
-                  src={cabin.image}
-                  alt={cabin.name}
-                  width={384}
-                  height={256}
-                  sizes="(min-width: 64rem) 12rem, (min-width: 40rem) 11rem, calc(100vw - 3rem)"
-                  className="aspect-[3/2] w-full rounded-xl object-cover"
-                />
+                <div className="relative aspect-[3/2] w-full overflow-hidden rounded-[6px] bg-[var(--color-ivory)]">
+                  <CabinPhoto
+                    src={cabin.image}
+                    name={cabin.name}
+                    sizes="(min-width: 64rem) 12rem, (min-width: 40rem) 11rem, calc(100vw - 3rem)"
+                    className="object-cover"
+                  />
+                </div>
               ) : (
-                <div aria-hidden="true" className="aspect-[3/2] w-full rounded-xl bg-[var(--color-ivory)]" />
+                <div aria-hidden="true" className="aspect-[3/2] w-full rounded-[6px] bg-[var(--color-ivory)]" />
               )}
 
               <div className="min-w-0 space-y-2">
@@ -113,7 +113,7 @@ async function ReservationsList() {
                   <div className="flex flex-wrap items-center gap-2">
                     <Link
                       href={`/account/reservations/edit/${booking.id}`}
-                      className="inline-flex min-h-10 items-center rounded-full border border-[var(--color-sand)] px-4 py-2 text-xs font-semibold text-[var(--color-forest)] transition-colors hover:border-[var(--color-forest)] hover:bg-[var(--color-forest)] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-terracotta)]"
+                      className="inline-flex min-h-10 items-center rounded-[4px] border border-[var(--color-sand)] px-4 py-2 text-xs font-semibold text-[var(--color-forest)] transition-colors hover:border-[var(--color-forest)] hover:bg-[var(--color-forest)] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-terracotta)]"
                     >
                       Edit
                     </Link>

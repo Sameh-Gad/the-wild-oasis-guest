@@ -73,8 +73,8 @@ export default function Navigation() {
             <GuestAreaLink />
           </Suspense>
         </li>
-        <li className="w-full sm:w-auto">
-          <Button href="/cabins" className="w-full whitespace-nowrap px-4 py-2 text-xs sm:w-auto">
+        <li className="w-auto">
+          <Button href="/cabins" className="whitespace-nowrap px-4 py-2 text-xs">
             Explore cabins
           </Button>
         </li>

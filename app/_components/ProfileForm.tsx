@@ -12,7 +12,7 @@ export default function ProfileForm({ guest }: { guest: Guest }) {
   const country = getCountryByName(guest.nationality);
 
   return (
-    <form action={formAction} className="max-w-3xl rounded-[1.5rem] border border-[var(--color-sand)] bg-white p-5 shadow-[0_24px_70px_-55px_rgba(36,59,50,0.5)] sm:p-8">
+    <form action={formAction} className="max-w-3xl rounded-[10px] border border-[var(--color-sand)] bg-white p-5 shadow-[0_12px_32px_-28px_rgba(36,59,50,0.35)] sm:p-8">
       <div className="mb-7 flex items-center gap-4 border-b border-[var(--color-sand)] pb-6">
         {guest.countryFlag ? (
           <Image
@@ -40,7 +40,7 @@ export default function ProfileForm({ guest }: { guest: Guest }) {
             name="fullName"
             defaultValue={guest.fullName}
             disabled
-            className="min-h-12 rounded-xl border border-[var(--color-sand)] bg-[var(--color-ivory)] px-4 py-3 text-[var(--color-ink)] disabled:text-[var(--color-stone)]"
+            className="min-h-12 rounded-[6px] border border-[var(--color-sand)] bg-[var(--color-ivory)] px-4 py-3 text-[var(--color-ink)] disabled:text-[var(--color-stone)]"
           />
         </div>
 
@@ -51,7 +51,7 @@ export default function ProfileForm({ guest }: { guest: Guest }) {
             name="email"
             defaultValue={guest.email}
             disabled
-            className="min-h-12 rounded-xl border border-[var(--color-sand)] bg-[var(--color-ivory)] px-4 py-3 text-[var(--color-ink)] disabled:text-[var(--color-stone)]"
+            className="min-h-12 rounded-[6px] border border-[var(--color-sand)] bg-[var(--color-ivory)] px-4 py-3 text-[var(--color-ink)] disabled:text-[var(--color-stone)]"
           />
         </div>
 
@@ -66,7 +66,7 @@ export default function ProfileForm({ guest }: { guest: Guest }) {
             maxLength={25}
             pattern="[A-Za-z0-9-]{4,25}"
             title="Enter 4 to 25 letters, numbers, or hyphens."
-            className="min-h-12 rounded-xl border border-[var(--color-sand)] bg-white px-4 py-3 text-[var(--color-ink)]"
+            className="min-h-12 rounded-[6px] border border-[var(--color-sand)] bg-white px-4 py-3 text-[var(--color-ink)]"
           />
         </div>
 
@@ -77,7 +77,7 @@ export default function ProfileForm({ guest }: { guest: Guest }) {
             name="nationality"
             required
             defaultValue={getCountryByName(guest.nationality)?.code ?? ""}
-            className="min-h-12 rounded-xl border border-[var(--color-sand)] bg-white px-4 py-3 text-[var(--color-ink)]"
+            className="min-h-12 rounded-[6px] border border-[var(--color-sand)] bg-white px-4 py-3 text-[var(--color-ink)]"
           >
             <option value="" disabled>
               Select nationality...

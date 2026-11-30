@@ -44,7 +44,7 @@ export function DateSelector({ settings, bookedDates, cabin }: Props) {
         </p>
       </div>
 
-      <div className="overflow-x-auto rounded-xl bg-white py-2">
+      <div className="overflow-x-auto rounded-[6px] bg-white py-2">
         <DayPicker
           mode="range"
           selected={displayRange}
@@ -54,7 +54,7 @@ export function DateSelector({ settings, bookedDates, cabin }: Props) {
           startMonth={new Date()}
           endMonth={new Date(new Date().getFullYear() + 5, 11)}
           captionLayout="dropdown"
-          numberOfMonths={2}
+          numberOfMonths={1}
           excludeDisabled
           disabled={(curDate) =>
             !isAfter(curDate, today) ||
@@ -64,7 +64,7 @@ export function DateSelector({ settings, bookedDates, cabin }: Props) {
         />
       </div>
 
-      <div className="rounded-xl bg-[var(--color-ivory)] p-4 text-[var(--color-ink)]">
+      <div className="rounded-[6px] bg-[var(--color-ivory)] p-4 text-[var(--color-ink)]">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <p className="text-sm font-semibold">
@@ -91,7 +91,7 @@ export function DateSelector({ settings, bookedDates, cabin }: Props) {
             <button
               type="button"
               onClick={resetRange}
-              className="min-h-10 rounded-full border border-[var(--color-sand)] bg-white px-4 text-xs font-semibold text-[var(--color-forest)] transition-colors hover:border-[var(--color-olive)] hover:bg-[var(--color-forest)] hover:text-white"
+              className="min-h-10 rounded-[4px] border border-[var(--color-sand)] bg-white px-4 text-xs font-semibold text-[var(--color-forest)] transition-colors hover:border-[var(--color-olive)] hover:bg-[var(--color-forest)] hover:text-white"
             >
               Clear dates
             </button>

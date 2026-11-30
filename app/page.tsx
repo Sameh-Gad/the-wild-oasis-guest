@@ -1,11 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import Button from "@/app/_components/Button";
+import CabinPhoto from "@/app/_components/CabinPhoto";
 import { getCabins } from "@/app/_lib/data-service";
 import { formatCount, formatPrice } from "@/app/_lib/format";
 import heroImage from "@/public/bg.png";
-import introImage from "@/public/about-1.jpg";
-import quietImage from "@/public/about-2.jpg";
 
 export default async function Home() {
   const cabins = await getCabins();
@@ -15,7 +14,7 @@ export default async function Home() {
       <section className="relative isolate flex min-h-[76svh] items-end overflow-hidden bg-[var(--color-forest)] px-5 pb-16 pt-24 sm:min-h-[82svh] sm:px-10 sm:pb-20 lg:px-16 lg:pb-24">
         <Image
           src={heroImage}
-          alt="A quiet cabin nestled among forested mountains"
+          alt="A warmly lit cabin beside a forested mountain lake"
           fill
           priority
           sizes="100vw"
@@ -35,7 +34,7 @@ export default async function Home() {
               Thoughtfully designed cabins, surrounded by nature. A slower pace, a deeper breath, and a stay worth remembering.
             </p>
             <div className="flex flex-wrap items-center gap-6">
-              <Button href="/cabins" size="lg" className="bg-white text-[var(--color-forest)] hover:bg-[var(--color-sand)]">
+              <Button href="/cabins" size="lg" className="shrink-0 whitespace-nowrap bg-white text-[var(--color-forest)] hover:bg-[var(--color-sand)]">
                 Discover our cabins
               </Button>
               <Link href="/about" className="border-b border-white/60 pb-1 text-sm text-white transition-colors hover:border-white focus-visible:outline-white">
@@ -58,8 +57,8 @@ export default async function Home() {
               Get to know us <span aria-hidden="true">↗</span>
             </Link>
           </div>
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[8px] bg-[var(--color-sand)]">
-            <Image src={introImage} alt="A group gathered outside a cabin in a snowy forest" fill sizes="(min-width: 1024px) 58vw, 100vw" className="object-cover transition-transform duration-700 hover:scale-[1.03] motion-reduce:transition-none" />
+          <div aria-hidden="true" className="flex aspect-[4/3] items-end rounded-[8px] bg-[radial-gradient(ellipse_at_80%_20%,rgba(154,155,120,0.5),transparent_38%),linear-gradient(145deg,#e8e1d3,#f6f3ec_58%,#d8d8c8)] p-7 sm:p-10">
+            <span className="font-editorial text-3xl leading-tight text-[var(--color-forest)] sm:text-4xl">A quieter kind of luxury.</span>
           </div>
         </div>
       </section>
@@ -78,12 +77,12 @@ export default async function Home() {
               {cabins.slice(0, 2).map((cabin, index) => (
                 <article key={cabin.id} className={index === 1 ? "md:mt-16" : ""}>
                   <Link href={`/cabins/${cabin.id}`} className="group block focus-visible:outline-offset-4">
-                    <div className="relative aspect-[5/4] overflow-hidden rounded-[8px] bg-[var(--color-ivory)]">
-                      <Image src={cabin.image} alt={`Cabin ${cabin.name}`} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.03] motion-reduce:transition-none" />
+                    <div className="relative aspect-[5/4] overflow-hidden rounded-[6px] bg-[var(--color-ivory)]">
+                      <CabinPhoto src={cabin.image} name={cabin.name} sizes="(min-width: 768px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.03] motion-reduce:transition-none" />
                     </div>
                     <div className="flex flex-col gap-4 pt-5 sm:flex-row sm:items-start sm:justify-between">
                       <div>
-                        <h3 className="text-3xl text-[var(--color-forest)]">{cabin.name}</h3>
+                        <h3 className="text-3xl text-[var(--color-forest)]">Cabin {cabin.name}</h3>
                         <p className="mt-1 text-xs text-[var(--color-stone)]">Up to {formatCount(cabin.maxCapacity, "guest")}</p>
                       </div>
                       <p className="text-sm font-semibold text-[var(--color-ink)]">
@@ -102,8 +101,8 @@ export default async function Home() {
 
       <section className="px-5 py-20 sm:px-10 sm:py-28 lg:px-16">
         <div className="mx-auto grid max-w-[1280px] items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
-          <div className="relative order-2 aspect-[4/3] overflow-hidden rounded-[8px] bg-[var(--color-sand)] lg:order-1">
-            <Image src={quietImage} alt="Guests gathered around a fire beside a cabin in the mountains" fill sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover" />
+          <div aria-hidden="true" className="relative order-2 flex aspect-[4/3] items-end overflow-hidden rounded-[8px] bg-[radial-gradient(ellipse_at_75%_25%,rgba(154,155,120,0.45),transparent_40%),linear-gradient(145deg,#e8e1d3,#f6f3ec_58%,#d8d8c8)] p-7 sm:p-10 lg:order-1">
+            <span className="font-editorial text-3xl leading-tight text-[var(--color-forest)] sm:text-4xl">Unhurried mornings. Quiet moments.</span>
           </div>
           <div className="order-1 lg:order-2">
             <p className="mb-5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--color-olive)] sm:text-xs">Room to breathe</p>

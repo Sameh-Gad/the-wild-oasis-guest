@@ -30,7 +30,7 @@ export default function SideNavigation() {
               <Link
                 href={link.href}
                 aria-current={isActive ? "page" : undefined}
-                className={`flex min-h-12 items-center rounded-xl px-4 py-3 font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-terracotta)] ${
+                className={`flex min-h-12 items-center rounded-[6px] px-4 py-3 font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-terracotta)] ${
                   isActive
                     ? "bg-[var(--color-forest)] text-white"
                     : "text-[var(--color-ink)]/75 hover:bg-white hover:text-[var(--color-forest)]"
@@ -45,7 +45,7 @@ export default function SideNavigation() {
           <form action={signOutAction}>
             <button
               type="submit"
-              className="flex min-h-12 w-full items-center rounded-xl px-4 py-3 text-left text-sm font-medium text-[var(--color-ink)]/75 transition-colors hover:bg-white hover:text-[var(--color-forest)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-terracotta)]"
+              className="flex min-h-12 w-full items-center rounded-[6px] px-4 py-3 text-left text-sm font-medium text-[var(--color-ink)]/75 transition-colors hover:bg-white hover:text-[var(--color-forest)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-terracotta)]"
             >
               Sign out
             </button>

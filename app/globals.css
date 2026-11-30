@@ -50,6 +50,10 @@ h3,
   color: var(--color-white);
 }
 
+.button-primary:hover {
+  background-color: var(--button-hover-background, #3c594b);
+}
+
 :focus-visible {
   outline: 2px solid var(--color-terracotta);
   outline-offset: 3px;

@@ -25,7 +25,7 @@ export async function Reservation({ cabin }: Props) {
 
   return (
     <ReservationProvider key={cabin.id}>
-      <div className="overflow-hidden rounded-[1.5rem] border border-[var(--color-sand)] bg-white shadow-[0_24px_70px_-52px_rgba(36,59,50,0.55)]">
+      <div className="overflow-hidden rounded-[10px] border border-[var(--color-sand)] bg-white shadow-[0_12px_32px_-28px_rgba(36,59,50,0.4)]">
         <div className="p-4 sm:p-5">
           <DateSelector
             bookedDates={bookedDates}
