@@ -5,7 +5,6 @@ import CabinPhoto from "@/app/_components/CabinPhoto";
 import { getCabins } from "@/app/_lib/data-service";
 import { formatCount, formatPrice } from "@/app/_lib/format";
 import heroImage from "@/public/bg.png";
-import homeIntroWindow from "@/public/images/home-intro-window.jpg";
 
 export default async function Home() {
   const cabins = await getCabins();
@@ -104,8 +103,8 @@ export default async function Home() {
         <div className="mx-auto grid max-w-[1280px] items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
           <figure className="relative order-2 aspect-[4/3] overflow-hidden rounded-[8px] bg-[var(--color-forest)] lg:order-1">
             <Image
-              src={homeIntroWindow}
-              alt="A view of trees through a window from inside a timber room"
+              src="/images/home-intro-hills.jpg"
+              alt="Open window looking out over forested hills"
               fill
               sizes="(min-width: 1280px) 700px, (min-width: 1024px) 55vw, calc(100vw - 2.5rem)"
               className="object-cover object-center"
