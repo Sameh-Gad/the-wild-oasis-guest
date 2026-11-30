@@ -1,4 +1,5 @@
 import aboutTwo from "@/public/bg.png";
+import aboutFoggyPine from "@/public/images/about-foggy-pine.jpg";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Button from "@/app/_components/Button";
@@ -49,9 +50,15 @@ export default async function Page() {
       </section>
 
       <section className="mt-20 grid items-center gap-8 border-t border-[var(--color-sand)] pt-12 sm:mt-28 sm:pt-16 lg:grid-cols-[1fr_0.9fr] lg:gap-20">
-        <div aria-hidden="true" className="order-2 flex aspect-[4/3] items-end rounded-[6px] bg-[radial-gradient(ellipse_at_25%_25%,rgba(154,155,120,0.45),transparent_40%),linear-gradient(145deg,#e8e1d3,#f6f3ec_58%,#d8d8c8)] p-7 lg:order-1 lg:aspect-[5/4] sm:p-10">
-          <span className="font-editorial text-4xl leading-tight text-[var(--color-forest)] sm:text-5xl">A little more room to breathe.</span>
-        </div>
+        <figure className="relative order-2 aspect-[4/3] overflow-hidden rounded-[6px] bg-[var(--color-sand)] lg:order-1 lg:aspect-[5/4]">
+          <Image
+            src={aboutFoggyPine}
+            alt="A lone pine tree rises above a blanket of fog"
+            fill
+            sizes="(min-width: 1280px) 670px, (min-width: 1024px) 55vw, calc(100vw - 2.5rem)"
+            className="object-cover object-center"
+          />
+        </figure>
         <div className="order-1 max-w-xl lg:order-2">
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--color-olive)]">01 / The story</p>
           <h2 className="font-editorial text-4xl leading-tight text-[var(--color-forest)] sm:text-5xl">

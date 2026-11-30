@@ -90,9 +90,14 @@ async function ReservationsList() {
               )}
 
               <div className="min-w-0 space-y-2">
-                <p className="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-[var(--color-olive)]">
-                  Reservation {booking.id}
-                </p>
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <p className="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-[var(--color-olive)]">
+                    Reservation {booking.id}
+                  </p>
+                  <span className="inline-flex items-center rounded-full border border-[var(--color-sand)] bg-[var(--color-ivory)] px-3 py-1 text-xs font-medium text-[var(--color-forest)]">
+                    {booking.status}
+                  </span>
+                </div>
                 <h2 className="font-editorial text-2xl leading-tight text-[var(--color-forest)] sm:text-3xl">
                   {cabin?.name ?? "Cabin reservation"}
                 </h2>

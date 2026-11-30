@@ -5,6 +5,7 @@ import CabinPhoto from "@/app/_components/CabinPhoto";
 import { getCabins } from "@/app/_lib/data-service";
 import { formatCount, formatPrice } from "@/app/_lib/format";
 import heroImage from "@/public/bg.png";
+import homeIntroWindow from "@/public/images/home-intro-window.jpg";
 
 export default async function Home() {
   const cabins = await getCabins();
@@ -101,9 +102,15 @@ export default async function Home() {
 
       <section className="px-5 py-20 sm:px-10 sm:py-28 lg:px-16">
         <div className="mx-auto grid max-w-[1280px] items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
-          <div aria-hidden="true" className="relative order-2 flex aspect-[4/3] items-end overflow-hidden rounded-[8px] bg-[radial-gradient(ellipse_at_75%_25%,rgba(154,155,120,0.45),transparent_40%),linear-gradient(145deg,#e8e1d3,#f6f3ec_58%,#d8d8c8)] p-7 sm:p-10 lg:order-1">
-            <span className="font-editorial text-3xl leading-tight text-[var(--color-forest)] sm:text-4xl">Unhurried mornings. Quiet moments.</span>
-          </div>
+          <figure className="relative order-2 aspect-[4/3] overflow-hidden rounded-[8px] bg-[var(--color-forest)] lg:order-1">
+            <Image
+              src={homeIntroWindow}
+              alt="A view of trees through a window from inside a timber room"
+              fill
+              sizes="(min-width: 1280px) 700px, (min-width: 1024px) 55vw, calc(100vw - 2.5rem)"
+              className="object-cover object-center"
+            />
+          </figure>
           <div className="order-1 lg:order-2">
             <p className="mb-5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--color-olive)] sm:text-xs">Room to breathe</p>
             <h2 className="text-5xl leading-[0.98] tracking-[-0.025em] text-[var(--color-forest)] sm:text-6xl">Let the day unfold at its own pace.</h2>
