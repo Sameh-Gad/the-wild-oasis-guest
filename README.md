@@ -6,11 +6,11 @@ The public-facing cabin reservation website for **The Wild Oasis**, built with N
 
 ## Screenshots
 
-![Guest home page](docs/screenshots/home.png)
+![Guest home page](https://github.com/user-attachments/assets/d5f6f317-6daf-404b-b30c-949b4ae8ee1c)
 
-![Cabins list with the capacity filter](docs/screenshots/cabins.png)
+![Cabins list with the capacity filter](https://github.com/user-attachments/assets/c0b996dc-eb6c-40ae-a45f-bae275913910)
 
-![Cabin detail with the booking calendar](docs/screenshots/cabin-detail.png)
+![Cabin detail with the booking calendar](https://github.com/user-attachments/assets/a406a24b-2fd1-4723-b2ea-f4a34df3499d)
 
 ## Features
 
