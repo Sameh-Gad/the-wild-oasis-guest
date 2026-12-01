@@ -2,6 +2,16 @@
 
 The public-facing cabin reservation website for **The Wild Oasis**, built with Next.js App Router, TypeScript, Tailwind CSS, NextAuth.js (v5), and Supabase.
 
+**Live demo:** [the-wild-oasis-guest-five.vercel.app](https://the-wild-oasis-guest-five.vercel.app) — sign in with Google to book; browsing cabins is public.
+
+## Screenshots
+
+![Guest home page](https://github.com/user-attachments/assets/d5f6f317-6daf-404b-b30c-949b4ae8ee1c)
+
+![Cabins list with the capacity filter](https://github.com/user-attachments/assets/c0b996dc-eb6c-40ae-a45f-bae275913910)
+
+![Cabin detail with the booking calendar](https://github.com/user-attachments/assets/a406a24b-2fd1-4723-b2ea-f4a34df3499d)
+
 ## Features
 
 - Browse cabins with capacity filter and live availability calendar
