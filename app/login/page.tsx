@@ -12,8 +12,8 @@ export default function LoginPage() {
     <main className="mx-auto grid w-full max-w-screen-2xl flex-1 md:grid-cols-2">
       <figure className="relative h-44 overflow-hidden bg-[var(--color-forest)] sm:h-56 md:h-auto md:min-h-[calc(100vh-13rem)]">
         <Image
-          src="/bg.png"
-          alt="A warmly lit cabin beside a forested mountain lake"
+          src="/images/hero-cabin.webp"
+          alt="A dark timber cabin with warmly lit windows, set on a lawn in front of a forest"
           fill
           priority
           sizes="(min-width: 48rem) 50vw, 100vw"
