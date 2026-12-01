@@ -8,6 +8,7 @@ All photos are from Unsplash, used under the [Unsplash License](https://unsplash
 | --- | --- | --- | --- |
 | `hero-cabin.webp` | Home hero, About hero, Login panel, social preview (`public/og-image.jpg`) | Clay Banks ([@claybanks](https://unsplash.com/@claybanks)) | https://unsplash.com/photos/a-small-black-house-with-a-lot-of-windows-6LSKem6Fkt4 |
 | `home-interior.webp` | Home intro figure, About story image | Hans ([@hansphoto](https://unsplash.com/@hansphoto)) | https://unsplash.com/photos/a-room-with-a-stove-and-a-chair-in-it-bQTVoJHrkO0 |
+| `home-landscape.webp` | Home intro panel | Jonas Verstuyft ([@verstuyftj](https://unsplash.com/@verstuyftj)) | https://unsplash.com/photos/sunlight-across-trees-and-mountains-kL4w5yf8-Ik |
 
 ## Cabin photos (Supabase Storage, bucket `cabin-images`)
 
