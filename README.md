@@ -58,7 +58,25 @@ Before deploying to production:
 2. Add your production callback URL under **Authorized redirect URIs**:
    `https://YOUR-DOMAIN/api/auth/callback/google`
 
+## Database Setup: Overlap Protection
+
+Overlapping active reservations for the same cabin are rejected by PostgreSQL. Apply this once to any new Supabase project (it needs the `btree_gist` extension):
+
+```sql
+create extension if not exists btree_gist;
+
+alter table public.bookings
+  add constraint bookings_no_overlap
+  exclude using gist (
+    "cabinId" with =,
+    daterange("startDate", "endDate", '[)') with &&
+  )
+  where (status in ('unconfirmed', 'confirmed', 'checked-in'));
+```
+
+Stays are half-open ranges, so a booking that ends on the 10th does not conflict with one that starts on the 10th. The server action still checks availability first to show a friendly message, and maps Postgres error `23P01` (exclusion violation) to a clear error if two requests race.
+
 ## Known Limitations
 
-- **Concurrent Double-Booking Race Condition**: `createReservationAction` checks cabin availability with `getBookedDatesByCabinId` before inserting into `bookings`. Under concurrent requests for overlapping dates, two guests could pass the check at the same time before either insert commits. The proper database-level fix is a PostgreSQL **exclusion constraint** (`EXCLUDE USING gist`) on the `bookings` table over `cabinId` and `daterange("startDate", "endDate", '[)')` for active bookings.
-- **UTC Date Boundary (`todayIso`)**: Server-side date comparisons use UTC (`todayIso()`), whereas the booking calendar uses the visitor's local date (`startOfToday()`). Guests in timezones ahead of UTC (such as Egypt, UTC+2) may briefly see a different "today" boundary right after local midnight until UTC catches up.
+- **Date boundary near midnight.** Server-side date checks use UTC (`todayIso()`), while the booking calendar uses the visitor's local date (`startOfToday()`). For users ahead of UTC (for example Egypt, UTC+2), "today" can differ briefly right after local midnight. Planned fix: one shared date helper for both.
+- **Illustrative photography.** Cabin and page photos are stock images (credits in `public/images/IMAGE-CREDITS.md`) and may not represent the actual cabins.
