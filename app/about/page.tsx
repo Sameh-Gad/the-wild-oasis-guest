@@ -1,5 +1,5 @@
-import aboutTwo from "@/public/bg.png";
-import aboutFoggyPine from "@/public/images/about-foggy-pine.jpg";
+import aboutHero from "@/public/images/hero-cabin.webp";
+import aboutInterior from "@/public/images/home-interior.webp";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Button from "@/app/_components/Button";
@@ -38,8 +38,8 @@ export default async function Page() {
         </div>
         <figure className="relative aspect-[4/3] overflow-hidden rounded-[6px] bg-[var(--color-sand)] lg:aspect-[5/4]">
           <Image
-            src={aboutTwo}
-            alt="A warmly lit cabin beside a forested mountain lake"
+            src={aboutHero}
+            alt="A dark timber cabin with warmly lit windows, set on a lawn in front of a forest"
             fill
             placeholder="blur"
             priority
@@ -52,8 +52,8 @@ export default async function Page() {
       <section className="mt-20 grid items-center gap-8 border-t border-[var(--color-sand)] pt-12 sm:mt-28 sm:pt-16 lg:grid-cols-[1fr_0.9fr] lg:gap-20">
         <figure className="relative order-2 aspect-[4/3] overflow-hidden rounded-[6px] bg-[var(--color-sand)] lg:order-1 lg:aspect-[5/4]">
           <Image
-            src={aboutFoggyPine}
-            alt="A lone pine tree rises above a blanket of fog"
+            src={aboutInterior}
+            alt="A warm timber interior with a hanging fireplace and a large window onto the trees"
             fill
             sizes="(min-width: 1280px) 670px, (min-width: 1024px) 55vw, calc(100vw - 2.5rem)"
             className="object-cover object-center"
