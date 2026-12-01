@@ -41,12 +41,19 @@ export default async function CabinList({ searchParams }: CabinListProps) {
   }
 
   return displayedCabins.length > 0 ? (
-    <div className="grid gap-8 md:grid-cols-2 lg:gap-12 xl:gap-14">
+    <div className="grid items-stretch gap-5 sm:grid-cols-2 sm:gap-6 xl:grid-cols-3">
       {displayedCabins.map((cabin) => (
         <CabinCard cabin={cabin} key={cabin.id} />
       ))}
     </div>
   ) : (
-    <p>No cabins match your filter. Please try another option.</p>
+    <div className="rounded-[10px] border border-dashed border-[var(--color-sand)] bg-white/70 px-6 py-14 text-center">
+      <p className="font-editorial text-3xl text-[var(--color-forest)]">
+        No cabins in this group
+      </p>
+      <p className="mt-2 text-sm text-[var(--color-stone)]">
+        Try another guest capacity to see the available cabins.
+      </p>
+    </div>
   );
 }

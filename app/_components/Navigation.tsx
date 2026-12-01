@@ -4,6 +4,7 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { auth } from "@/app/_lib/auth";
 import type { ReactNode } from "react";
+import Button from "@/app/_components/Button";
 
 type NavLinkProps = {
   children: ReactNode;
@@ -14,7 +15,7 @@ function NavLink({ children, href }: NavLinkProps) {
   return (
     <Link
       href={href}
-      className="transition-colors hover:text-amber-400"
+      className="transition-colors duration-200 hover:text-[var(--color-olive)] focus-visible:text-[var(--color-forest)]"
     >
       {children}
     </Link>
@@ -35,7 +36,7 @@ async function GuestAreaLink() {
   return (
     <Link
       href="/account"
-      className="flex items-center gap-2 transition-colors hover:text-amber-400"
+      className="flex items-center gap-2 transition-colors duration-200 hover:text-[var(--color-olive)]"
     >
       {user.image && (
         <Image
@@ -61,7 +62,7 @@ const navLinks = [
 export default function Navigation() {
   return (
     <nav>
-      <ul className="flex items-center gap-3 text-sm sm:gap-6 sm:text-base lg:gap-10 lg:text-xl">
+      <ul className="flex flex-wrap items-center justify-center gap-x-4 gap-y-3 text-xs sm:justify-end sm:gap-x-6 sm:text-sm lg:gap-x-8">
         {navLinks.map((link) => (
           <li key={link.href}>
             <NavLink href={link.href}>{link.label}</NavLink>
@@ -71,6 +72,11 @@ export default function Navigation() {
           <Suspense fallback={<NavLink href="/account">Guest area</NavLink>}>
             <GuestAreaLink />
           </Suspense>
+        </li>
+        <li className="w-auto">
+          <Button href="/cabins" className="whitespace-nowrap px-4 py-2 text-xs">
+            Explore cabins
+          </Button>
         </li>
       </ul>
     </nav>

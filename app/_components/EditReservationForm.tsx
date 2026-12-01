@@ -24,7 +24,7 @@ export default function EditReservationForm({
   return (
     <form
       action={formAction}
-      className="flex flex-col gap-6 rounded-md border border-slate-800 p-6"
+      className="flex flex-col gap-6 rounded-[10px] border border-[var(--color-sand)] bg-white p-5 shadow-[0_12px_32px_-28px_rgba(36,59,50,0.35)] sm:p-8"
     >
       <input type="hidden" name="bookingId" value={bookingId} />
 
@@ -37,7 +37,7 @@ export default function EditReservationForm({
           id="numGuests"
           defaultValue={numGuests}
           required
-          className="rounded-sm border border-slate-700 bg-slate-900 px-3 py-2 text-slate-100"
+          className="min-h-12 rounded-[6px] border border-[var(--color-sand)] bg-[var(--color-ivory)] px-4 py-3 text-[var(--color-ink)]"
         >
           {Array.from({ length: maxCapacity }, (_, i) => i + 1).map((num) => (
             <option key={num} value={num}>
@@ -58,12 +58,12 @@ export default function EditReservationForm({
           maxLength={1000}
           defaultValue={observations ?? ""}
           placeholder="Any pets, allergies, special requirements, etc.?"
-          className="resize-y rounded-sm border border-slate-700 bg-slate-900 px-3 py-2 text-slate-100 placeholder:text-slate-500"
+          className="resize-y rounded-[6px] border border-[var(--color-sand)] bg-[var(--color-ivory)] px-4 py-3 text-[var(--color-ink)] placeholder:text-[var(--color-stone)]"
         />
       </div>
 
       {state.error && (
-        <p role="alert" className="text-sm text-red-400">
+        <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
           {state.error}
         </p>
       )}

@@ -25,7 +25,7 @@ export default function TextExpander({ children }: Props) {
       <button
         type="button"
         aria-expanded={isExpanded}
-        className="ml-2 border-b border-amber-400 text-amber-400"
+        className="ml-2 border-b border-[var(--color-terracotta)] font-semibold text-[var(--color-forest)] underline-offset-4 transition-colors hover:text-[var(--color-olive)]"
         onClick={() => setIsExpanded((prev) => !prev)}
       >
         {isExpanded ? "Show less" : "Show more"}

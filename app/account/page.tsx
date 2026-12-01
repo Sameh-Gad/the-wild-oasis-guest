@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-
+import Button from "@/app/_components/Button";
 import { auth } from "@/app/_lib/auth";
 
 export const metadata = {
@@ -8,11 +8,9 @@ export const metadata = {
 
 export default function Page() {
   return (
-    <div>
-      <Suspense fallback={<WelcomeHeading name="Guest" />}>
-        <Welcome />
-      </Suspense>
-    </div>
+    <Suspense fallback={<WelcomeHeading name="Guest" />}>
+      <Welcome />
+    </Suspense>
   );
 }
 
@@ -25,8 +23,20 @@ async function Welcome() {
 
 function WelcomeHeading({ name }: { name: string }) {
   return (
-    <h2 className="mb-7 text-2xl font-semibold text-amber-400">
-      Welcome, {name}
-    </h2>
+    <section className="overflow-hidden rounded-[10px] border border-[var(--color-sand)] bg-white p-6 shadow-[0_12px_32px_-28px_rgba(36,59,50,0.35)] sm:p-10 lg:p-12">
+      <p className="mb-4 text-xs font-semibold uppercase tracking-[0.22em] text-[var(--color-olive)]">
+        Your guest space
+      </p>
+      <h1 className="font-editorial text-5xl leading-tight text-[var(--color-forest)] sm:text-6xl">
+        Welcome, {name}.
+      </h1>
+      <p className="mt-5 max-w-xl text-base leading-8 text-[var(--color-ink)]/70">
+        A place to keep your profile close, revisit your reservations, and find
+        a little time away when you need it.
+      </p>
+      <Button href="/cabins" size="lg" className="mt-8 px-7 py-4 text-base">
+        Explore cabins
+      </Button>
+    </section>
   );
 }

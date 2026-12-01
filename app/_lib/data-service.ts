@@ -47,6 +47,7 @@ export type Booking = {
   totalPrice: number;
   guestId: number;
   cabinId: number;
+  status: string;
   cabins: { name: string; image: string } | null;
 };
 
@@ -241,7 +242,7 @@ export async function getBookings(guestId: number): Promise<Booking[]> {
   const { data, error } = await supabase
     .from("bookings")
     .select(
-      "id, created_at, startDate, endDate, numNights, numGuests, totalPrice, guestId, cabinId, cabins(name, image)",
+      "id, created_at, startDate, endDate, numNights, numGuests, totalPrice, guestId, cabinId, status, cabins(name, image)",
     )
     .eq("guestId", guestId)
     .order("startDate")
