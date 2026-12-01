@@ -19,12 +19,37 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://the-wild-oasis-guest-five.vercel.app"),
   title: {
     template: "%s / The Wild Oasis",
     default: "The Wild Oasis | A quieter kind of luxury",
   },
   description:
-    "Discover luxurious cabins nestled in the heart of nature at The Wild Oasis.",
+    "Thoughtfully designed cabins, surrounded by nature. A slower pace, a deeper breath, and a stay worth remembering.",
+  openGraph: {
+    type: "website",
+    siteName: "The Wild Oasis",
+    title: "The Wild Oasis | A quieter kind of luxury",
+    description:
+      "Thoughtfully designed cabins, surrounded by nature. A slower pace, a deeper breath, and a stay worth remembering.",
+    url: "/",
+    locale: "en_US",
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "A modern timber cabin beside a still lake, with misty mountains and pine forest behind it",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "The Wild Oasis | A quieter kind of luxury",
+    description:
+      "Thoughtfully designed cabins, surrounded by nature. A slower pace, a deeper breath, and a stay worth remembering.",
+    images: ["/og-image.jpg"],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
