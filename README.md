@@ -86,6 +86,10 @@ alter table public.bookings
 
 Stays are half-open ranges, so a booking that ends on the 10th does not conflict with one that starts on the 10th. The server action still checks availability first to show a friendly message, and maps Postgres error `23P01` (exclusion violation) to a clear error if two requests race.
 
+## Photography
+
+All photos are Unsplash stock images used under the Unsplash License. They are illustrative and do not show real cabins. Photographers and sources are listed in [`public/images/IMAGE-CREDITS.md`](public/images/IMAGE-CREDITS.md).
+
 ## Known Limitations
 
 - **Date boundary near midnight.** Server-side date checks use UTC (`todayIso()`), while the booking calendar uses the visitor's local date (`startOfToday()`). For users ahead of UTC (for example Egypt, UTC+2), "today" can differ briefly right after local midnight. Planned fix: one shared date helper for both.

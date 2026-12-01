@@ -4,7 +4,7 @@ import Button from "@/app/_components/Button";
 import CabinPhoto from "@/app/_components/CabinPhoto";
 import { getCabins } from "@/app/_lib/data-service";
 import { formatCount, formatPrice } from "@/app/_lib/format";
-import heroImage from "@/public/bg.png";
+import heroImage from "@/public/images/hero-cabin.webp";
 
 export default async function Home() {
   const cabins = await getCabins();
@@ -14,7 +14,7 @@ export default async function Home() {
       <section className="relative isolate flex min-h-[76svh] items-end overflow-hidden bg-[var(--color-forest)] px-5 pb-16 pt-24 sm:min-h-[82svh] sm:px-10 sm:pb-20 lg:px-16 lg:pb-24">
         <Image
           src={heroImage}
-          alt="A warmly lit cabin beside a forested mountain lake"
+          alt="A dark timber cabin with warmly lit windows, set on a lawn in front of a forest"
           fill
           priority
           sizes="100vw"
@@ -103,8 +103,8 @@ export default async function Home() {
         <div className="mx-auto grid max-w-[1280px] items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
           <figure className="relative order-2 aspect-[4/3] overflow-hidden rounded-[8px] bg-[var(--color-forest)] lg:order-1">
             <Image
-              src="/images/home-intro-hills.jpg"
-              alt="Open window looking out over forested hills"
+              src="/images/home-interior.webp"
+              alt="A warm timber interior with a hanging fireplace and a large window onto the trees"
               fill
               sizes="(min-width: 1280px) 700px, (min-width: 1024px) 55vw, calc(100vw - 2.5rem)"
               className="object-cover object-center"
