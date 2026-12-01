@@ -57,9 +57,17 @@ export default async function Home() {
               Get to know us <span aria-hidden="true">↗</span>
             </Link>
           </div>
-          <div aria-hidden="true" className="flex aspect-[4/3] items-end rounded-[8px] bg-[radial-gradient(ellipse_at_80%_20%,rgba(154,155,120,0.5),transparent_38%),linear-gradient(145deg,#e8e1d3,#f6f3ec_58%,#d8d8c8)] p-7 sm:p-10">
-            <span className="font-editorial text-3xl leading-tight text-[var(--color-forest)] sm:text-4xl">A quieter kind of luxury.</span>
-          </div>
+          <figure className="relative flex aspect-[4/3] items-end overflow-hidden rounded-[8px] bg-[var(--color-forest)]">
+            <Image
+              src="/images/home-landscape.webp"
+              alt="Morning light breaking through mist over a forested valley"
+              fill
+              sizes="(min-width: 1280px) 700px, (min-width: 1024px) 55vw, calc(100vw - 2.5rem)"
+              className="object-cover object-center"
+            />
+            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent" />
+            <figcaption className="relative p-7 font-editorial text-3xl leading-tight text-white sm:p-10 sm:text-4xl">A quieter kind of luxury.</figcaption>
+          </figure>
         </div>
       </section>
 
