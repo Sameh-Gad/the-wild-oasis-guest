@@ -23,6 +23,10 @@ The public-facing cabin reservation website for **The Wild Oasis**, built with N
 
 The staff-facing dashboard for the same hotel: [the-wild-oasis](https://github.com/Sameh-Gad/the-wild-oasis)
 
+## AI-Assisted UI Work
+
+I used v0 to assist with selected UI and page-level refinements. I reviewed and integrated the resulting changes into the project. The commit history preserves the original attribution for tool-authored commits.
+
 ## Attribution & What Was Added
 
 This project is based on Jonas Schmedtmann's *The Ultimate React Course* (Next.js App Router section) and was extended and hardened with:
