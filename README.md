@@ -1,3 +1,6 @@
+**Live demo:** https://the-wild-oasis-guest-five.vercel.app
+**Demo login:** click "Continue with Google" on the login page - no password to type. Browsing cabins is public.
+
 # The Wild Oasis — Guest Website
 
 The public-facing cabin reservation website for **The Wild Oasis**, built with Next.js App Router, TypeScript, Tailwind CSS, NextAuth.js (v5), and Supabase.
