@@ -39,7 +39,7 @@ export const metadata: Metadata = {
         url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "A modern timber cabin beside a still lake, with misty mountains and pine forest behind it",
+        alt: "The Wild Oasis cabin detail page: a timber cabin by the water with the booking availability calendar",
       },
     ],
   },
