@@ -132,8 +132,7 @@ export async function getCabinCount(): Promise<number> {
 }
 
 export async function getSettings(): Promise<Settings> {
-  "use cache";
-  cacheLife("hours");
+  // No cache: booking decisions must use current staff settings.
 
   const { data, error } = await supabase
     .from("settings")
