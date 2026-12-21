@@ -285,12 +285,6 @@ export async function updateGuestAction(
     return { error: "You must be logged in to update your profile." };
   }
 
-  const nationalIDValue = formData.get("nationalID");
-
-  if (typeof nationalIDValue !== "string") {
-    return { error: "Please enter a valid national ID." };
-  }
-
   const nationalityCode = formData.get("nationality");
   const country =
     typeof nationalityCode === "string"
@@ -301,18 +295,9 @@ export async function updateGuestAction(
     return { error: "Please select a valid nationality." };
   }
 
-  const nationalID = nationalIDValue.trim();
-
-  if (!/^[a-zA-Z0-9-]{4,25}$/.test(nationalID)) {
-    return {
-      error: "National ID must be 4 to 25 letters, numbers, or hyphens.",
-    };
-  }
-
   await updateGuest(session.user.guestId, {
     nationality: country.name,
     countryFlag: getFlagUrl(country.code),
-    nationalID,
   });
 
   revalidatePath("/account/profile");

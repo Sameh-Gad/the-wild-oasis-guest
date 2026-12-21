@@ -58,6 +58,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body
         className={`${cormorant.variable} ${manrope.variable} flex min-h-screen flex-col bg-[var(--color-ivory)] font-sans text-[var(--color-ink)] antialiased`}
       >
+        <p className="bg-amber-100 px-4 py-2 text-center text-sm font-medium text-amber-900" role="note">
+          Demo project — please do not enter real personal data or a real national ID.
+        </p>
         <Header />
         <div className="flex flex-1 flex-col">{children}</div>
         <Footer />
