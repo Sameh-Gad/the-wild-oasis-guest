@@ -226,7 +226,7 @@ export async function createGuest(newGuest: {
 
 export async function updateGuest(
   id: number,
-  updatedFields: { nationality: string; countryFlag: string; nationalID: string },
+  updatedFields: { nationality: string; countryFlag: string },
 ): Promise<void> {
   const { error } = await supabase
     .from("guests")

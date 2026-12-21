@@ -56,18 +56,10 @@ export default function ProfileForm({ guest }: { guest: Guest }) {
         </div>
 
         <div className="flex flex-col gap-2">
-          <label className="text-sm font-semibold text-[var(--color-ink)]" htmlFor="nationalID">National ID</label>
-          <input
-            id="nationalID"
-            name="nationalID"
-            defaultValue={guest.nationalID ?? ""}
-            required
-            minLength={4}
-            maxLength={25}
-            pattern="[A-Za-z0-9-]{4,25}"
-            title="Enter 4 to 25 letters, numbers, or hyphens."
-            className="min-h-12 rounded-[6px] border border-[var(--color-sand)] bg-white px-4 py-3 text-[var(--color-ink)]"
-          />
+          <span className="text-sm font-semibold text-[var(--color-ink)]">National ID</span>
+          <p className="min-h-12 rounded-[6px] border border-[var(--color-sand)] bg-[var(--color-ivory)] px-4 py-3 text-sm text-[var(--color-stone)]">
+            Not collected in this demo. Please never enter a real national ID here.
+          </p>
         </div>
 
         <div className="flex flex-col gap-2">
